@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار التفسير المقارن – الجزء الأول</title>
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#070b1a;--surface:#121a33;--ink:#f2f5ff;--muted:#a9b4d6;--line:#27304f;--chip:#1d2748;
+  --ok:#5cf2a5;--ok-bg:#0f3a2c;--no:#ff7a90;--no-bg:#431a26;--focus:#ffd479;--track:#243055;
+  --c0:#ffd479;--c1:#b794ff;--c2:#ff9d6e;--c3:#7be3a6;--c4:#ff86c8;--c5:#6fd8ff;color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#070b1a;--surface:#121a33;--ink:#f2f5ff;--muted:#a9b4d6;--line:#27304f;--chip:#1d2748;
+    --ok:#5cf2a5;--ok-bg:#0f3a2c;--no:#ff7a90;--no-bg:#431a26;--focus:#ffd479;--track:#243055;
+    --c0:#ffd479;--c1:#b794ff;--c2:#ff9d6e;--c3:#7be3a6;--c4:#ff86c8;--c5:#6fd8ff;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070b1a;--surface:#121a33;--ink:#f2f5ff;--muted:#a9b4d6;--line:#27304f;--chip:#1d2748;
+  --ok:#5cf2a5;--ok-bg:#0f3a2c;--no:#ff7a90;--no-bg:#431a26;--focus:#ffd479;--track:#243055;
+  --c0:#ffd479;--c1:#b794ff;--c2:#ff9d6e;--c3:#7be3a6;--c4:#ff86c8;--c5:#6fd8ff;color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);direction:rtl;
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.8;
+  padding:0 max(14px,env(safe-area-inset-left,0px)) 56px max(14px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:720px;margin-inline:auto;min-width:0}
+h1{font-size:26px;line-height:1.4;margin:22px 0 2px;color:var(--c0);text-wrap:balance}
+.lead{margin:0 0 14px;color:var(--muted);font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.act{border:2px solid var(--c0);background:var(--c0);color:var(--surface);border-radius:12px;padding:9px 18px;font-weight:700;font-size:16px;min-height:44px}
+.act.alt{background:transparent;color:var(--c0)}
+.act[hidden]{display:none}
+.toprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.total{color:var(--muted);font-size:15px}
+.grid{display:grid;gap:10px;margin-top:10px}
+.tile{display:block;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);
+  border-inline-start:8px solid var(--c);border-radius:14px;padding:12px 14px;min-width:0}
+.tile b{display:flex;justify-content:space-between;gap:10px;font-size:19px;color:var(--c)}
+.tile small{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.mini{height:6px;border-radius:9px;background:var(--track);margin-top:8px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--c);width:0;transition:width .25s}
+.c0{--c:var(--c0)}.c1{--c:var(--c1)}.c2{--c:var(--c2)}.c3{--c:var(--c3)}.c4{--c:var(--c4)}.c5{--c:var(--c5)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--c)}
+.bar-row{display:flex;align-items:center;gap:10px}
+.back{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 12px;font-size:15px;min-height:40px;white-space:nowrap}
+.sec-title{font-weight:700;color:var(--c);font-size:19px;flex:1;min-width:0}
+.stats{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.s-ok{color:var(--ok)}.s-no{color:var(--no)}.s-left{color:var(--muted)}
+.track{height:7px;border-radius:9px;background:var(--track);margin-top:6px;overflow:hidden;display:flex}
+.track i{display:block;height:100%;transition:width .25s}
+.t-ok{background:var(--ok)}.t-no{background:var(--no)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-block:12px;min-width:0}
+.q[hidden]{display:none}
+.q-num{font-size:14px;color:var(--c);font-weight:700;margin-bottom:2px}
+.q-text{margin:0 0 10px;font-size:19px;line-height:1.7;font-weight:600}
+.opts{display:grid;gap:8px}
+.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;min-width:0;text-align:right;background:var(--surface);
+  border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:18px;line-height:1.6;min-height:48px}
+.letter{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--chip);color:var(--muted);display:grid;place-items:center;font-size:14px;font-weight:700}
+.txt{min-width:0;overflow-wrap:anywhere}
+.tf .opt{justify-content:center;align-items:center;font-weight:700}
+.locked .opt{pointer-events:none}
+.locked .opt:not(.ok):not(.no){opacity:.55}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--no-bg);border-color:var(--no);color:var(--no);font-weight:700}
+.opt.ok .letter{background:var(--ok);color:var(--ok-bg)}
+.opt.no .letter{background:var(--no);color:var(--no-bg)}
+.why{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:16px;line-height:1.85}
+.verdict{display:block;font-weight:700;margin-bottom:2px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.e{color:var(--c);font-weight:700}
+.result{background:var(--surface);border:2px solid var(--c);border-radius:16px;padding:16px;margin-top:18px}
+.result h3{margin:0 0 4px;font-size:21px;color:var(--c)}
+.result p{margin:4px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.result .act{background:var(--c);border-color:var(--c)}
+.result .act.alt{background:transparent;color:var(--c)}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(14px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 30px) max(14px,env(safe-area-inset-right,0px))}
+.sheet[hidden]{display:none}
+.sheet-in{max-width:720px;margin-inline:auto}
+.sheet-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;z-index:2}
+.sheet-head h2{margin:0;font-size:22px;color:var(--c0)}
+.sg{background:var(--surface);border:1px solid var(--line);border-inline-start:8px solid var(--c);border-radius:14px;padding:10px 14px;margin-block:12px}
+.sg h3{margin:0 0 6px;font-size:19px;color:var(--c)}
+.sq{padding:8px 0;border-top:1px dashed var(--line)}
+.sq:first-of-type{border-top:0}
+.sqq{font-size:16px;color:var(--muted);line-height:1.7}
+.sqa{font-size:18px;font-weight:700;color:var(--ok);line-height:1.7}
+@media (prefers-reduced-motion: reduce){.mini i,.track i{transition:none}}
+@media (max-width:380px){body{font-size:17px}.q-text,.opt{font-size:17px}}
+
+body{background:radial-gradient(900px 520px at 90% -8%,rgba(0,214,180,.20),transparent 60%),radial-gradient(800px 520px at 0% 8%,rgba(138,92,255,.26),transparent 60%),radial-gradient(900px 600px at 50% 115%,rgba(255,190,90,.14),transparent 60%),var(--bg);background-attachment:fixed}
+h1{background:linear-gradient(90deg,#ffe29a,#7ff5d8 50%,#c3a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:30px}
+.tile,.q,.sg,.result{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
+.tile{transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px var(--c)}
+.opt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);transition:transform .12s,background .15s}
+.opt:hover{background:rgba(255,255,255,.1);transform:translateX(-3px)}
+.opt.ok{background:rgba(60,220,150,.16);box-shadow:0 0 18px rgba(60,220,150,.25)}
+.opt.no{background:rgba(255,90,120,.16);box-shadow:0 0 18px rgba(255,90,120,.22)}
+.act{background:linear-gradient(135deg,var(--c0),#ff9d6e);border:0;color:#1b1030;box-shadow:0 6px 20px rgba(255,190,90,.3)}
+.act.alt{background:transparent;border:2px solid var(--c0);color:var(--c0);box-shadow:none}
+.result .act{background:var(--c);color:#14122a;border:0;box-shadow:none}
+.result .act.alt{background:transparent;color:var(--c);border:2px solid var(--c)}
+.bar{background:rgba(7,11,26,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sheet{background:radial-gradient(800px 500px at 90% -8%,rgba(0,214,180,.18),transparent 60%),radial-gradient(700px 500px at 0% 8%,rgba(138,92,255,.22),transparent 60%),var(--bg)}
+.sheet-head{background:rgba(7,11,26,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.t-ok{box-shadow:0 0 10px var(--ok)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q,.tile,.sg{animation:up .35s ease both}
+@media (prefers-reduced-motion:reduce){.q,.tile,.sg{animation:none}.tile,.opt{transition:none}}
+.part{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;border:2px solid var(--c0);color:var(--c0);font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="home">
+    <h1>اختبار التفسير المقارن</h1>
+    <div class="part">الاختبار الأول – الجزء الأول (سورة النساء ١–٢٣)</div>
+    <p class="lead">اختر قسماً، أجب عن أسئلته، وفي نهايته أعد الأسئلة التي أخطأت فيها حتى تتقنها.</p>
+    <div class="toprow">
+      <button class="act" id="allBtn" type="button">ملخص جميع الأسئلة</button>
+      <button class="act alt" id="sumBtn" type="button">ملخص أهم الأسئلة</button>
+      <span class="total" id="total"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="secView" hidden>
+    <div class="bar" id="bar">
+      <div class="bar-row">
+        <button class="back" id="back" type="button">‹ الأقسام</button>
+        <div class="sec-title" id="secTitle"></div>
+      </div>
+      <div class="stats" role="status" aria-live="polite">
+        <span class="s-ok">صحيح <b id="cOk">٠</b></span>
+        <span class="s-no">خطأ <b id="cNo">٠</b></span>
+        <span class="s-left">المتبقي <b id="cLeft">٠</b></span>
+      </div>
+      <div class="track" aria-hidden="true"><i class="t-ok" id="tOk" style="width:0"></i><i class="t-no" id="tNo" style="width:0"></i></div>
+    </div>
+    <div id="cards"></div>
+    <div class="result" id="result" hidden>
+      <h3 id="rTitle"></h3>
+      <p id="rText"></p>
+      <div class="btns">
+        <button class="act" id="retryWrong" type="button">أعد الأسئلة التي أخطأت فيها</button>
+        <button class="act" id="nextSec" type="button">القسم التالي ›</button>
+        <button class="act alt" id="restart" type="button">ابدأ القسم من جديد</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="ملخص">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="sumTitle">ملخص أهم الأسئلة</h2><button class="act alt" id="closeSum" type="button">إغلاق</button></div>
+    <div id="sumBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var D = [{"t": "الآيتان ١–٢: التقوى وأموال اليتامى", "items": [{"q": "﴿نفس واحدة﴾ في الآية الأولى هي:", "o": ["إبراهيم عليه السلام", "آدم عليه السلام", "حواء", "نوح عليه السلام"], "a": 1, "w": "خلقكم من آدم، وخلق منه زوجه حواء."}, {"q": "﴿بثّ﴾ معناها:", "o": ["نشر وأظهر", "خلق", "فرّق", "جمع"], "a": 0, "w": "أي نشر منهما رجالاً كثيراً ونساءً."}, {"q": "المراد بـ﴿والأرحام﴾:", "o": ["اتركوا الأرحام", "اتقوا الأرحام أن تقطعوها", "لا تنكحوا الأرحام", "اسألوا الأرحام"], "a": 1, "w": "قرن الله التقوى بصلة الأرحام."}, {"q": "﴿رقيباً﴾ معناها:", "o": ["قريباً", "شاهداً فقط", "ضامناً", "حافظاً مطلعاً على الأعمال"], "a": 3, "w": "الله رقيب عليكم، مطّلع حافظ لأعمالكم."}, {"q": "اليتيم هو:", "o": ["من لا مال له", "من لا أم له", "الصغير الذي لا أب له ولا جد", "من فقد والديه معاً"], "a": 2, "w": "واليتامى جمع يتيم."}, {"q": "سبب نزول ﴿وآتوا اليتامى أموالهم﴾:", "o": ["أبو قيس الأنصاري", "الأشعث بن قيس", "رجل من غطفان منع ابن أخيه اليتيم ماله", "أوس بن ثابت الأنصاري"], "a": 2, "w": "فلما نزلت الآية دفع المال إليه."}, {"q": "سُمّوا يتامى مع أنهم بلغوا:", "o": ["باعتبار أنهم كانوا يتامى", "لأنهم سفهاء", "لأنهم بلا أم", "لأنهم فقراء"], "a": 0, "w": "والخطاب للأولياء والأوصياء."}, {"q": "﴿الخبيث﴾ و﴿الطيب﴾ في الآية:", "o": ["كلاهما المال", "الخبيث الحلال والطيب الحرام", "الخبيث الرديء فقط", "الخبيث الحرام والطيب الحلال"], "a": 3, "w": "فلا تستبدلوا الحرام بالحلال."}, {"q": "من صور التبديل:", "o": ["بيع مال اليتيم", "إقراض مال اليتيم", "أخذ الشاة السمينة وجعل المهزولة مكانها", "التجارة بماله"], "a": 2, "w": "وكذلك الدرهم الجيد بالزائف."}, {"q": "قال مجاهد في التبديل:", "o": ["لا تبع مال اليتيم", "أنفق ولا تدخر", "لا تتزوج اليتيمة", "لا تتعجل الرزق الحرام قبل أن يأتيك الحلال"], "a": 3, "w": "وهو قول مجاهد."}, {"q": "﴿حوباً﴾ معناها:", "o": ["ظلماً يسيراً", "إثماً عظيماً", "ضيقاً", "ديناً"], "a": 1, "w": "﴿إنه كان حوباً كبيراً﴾."}, {"q": "﴿إلى أموالكم﴾ أي:", "o": ["دون أموالكم", "بدل أموالكم", "بعد أموالكم", "مع أموالكم"], "a": 3, "w": "نهى عن أكلها مضمومة إلى أموالكم."}]}, {"t": "الآية ٣: التعدد والعدل", "items": [{"q": "﴿تقسطوا﴾ معناها:", "o": ["تنفقوا", "تتزوجوا", "تظلموا", "تعدلوا"], "a": 3, "w": "أي إن خفتم ألا تعدلوا في اليتامى."}, {"q": "﴿ما طاب لكم﴾ أي:", "o": ["ما حلّ لكم", "ما ملكتم", "ما أحببتم", "ما رضيتم"], "a": 0, "w": "من النساء."}, {"q": "﴿مثنى وثلاث ورباع﴾ معدولة عن:", "o": ["اثنتين وثلاثاً وخمساً", "ثلاث وأربع وخمس", "واحدة واثنتين", "اثنين وثلاث وأربع"], "a": 3, "w": "والواو بمعنى «أو» للتخيير."}, {"q": "الواو في ﴿مثنى وثلاث ورباع﴾ بمعنى:", "o": ["الجمع", "التخيير: «أو»", "الاستئناف", "القسم"], "a": 1, "w": "فلا يجمع بين اثنتين وثلاث وأربع."}, {"q": "﴿ما ملكت أيمانكم﴾ هنا:", "o": ["الحرائر", "اليتيمات", "السراري (الإماء)", "الأرامل"], "a": 2, "w": "ولا يلزم فيهن من الحقوق ما يلزم في الحرائر."}, {"q": "﴿ألا تعولوا﴾ عند أكثر المفسرين:", "o": ["ألا تظلموا اليتامى", "ألا تفتقروا", "ألا تجوروا وتميلوا", "ألا تكثر عيالكم"], "a": 2, "w": "﴿ذلك أدنى ألا تعولوا﴾: أقرب ألا تجوروا."}, {"q": "قال الحسن: كان الرجل يتزوج اليتيمة:", "o": ["لدينها", "لجمالها", "لنسبها", "لمالها ثم يسيء صحبتها"], "a": 3, "w": "فعاب الله ذلك."}, {"q": "قال عكرمة: كان القرشي:", "o": ["يورّث النساء", "لا يتزوج اليتيمات", "يطلق نساءه", "يتزوج العشر فأكثر وينفق من مال يتيمه"], "a": 3, "w": "فنُهوا عن الزيادة على أربع."}, {"q": "قال مجاهد في الآية:", "o": ["إن تحرجتم من ولاية اليتامى فتحرجوا من الزنا", "اتركوا النساء", "لا تتزوجوا اليتامى", "عدّدوا النساء"], "a": 0, "w": "وانكحوا النساء الحلال."}, {"q": "أُجمع على أنه لا يجوز للأمة أن:", "o": ["تزيد على أربع نسوة", "تتزوج بواحدة", "تتزوج الكتابية", "تتسرى بالإماء"], "a": 0, "w": "وكانت الزيادة من خصائص النبي ﷺ."}, {"q": "العبد لا يزيد على:", "o": ["أربع", "امرأتين عند أكثر أهل العلم", "ثلاث", "واحدة"], "a": 1, "w": "أما الحر فيجمع بين أربع حرائر."}, {"q": "مما لا يلزم في الإماء:", "o": ["المهر", "النفقة", "الاستبراء", "القسم، ولا حد في عددهن"], "a": 3, "w": "لذلك قال: ﴿فواحدة أو ما ملكت أيمانكم﴾."}]}, {"t": "الآيات ٤–٦: المهر والسفهاء والابتلاء", "items": [{"q": "﴿صدقاتهن﴾ هي:", "o": ["ميراثهن", "مهورهن", "نفقاتهن", "هداياهن"], "a": 1, "w": "واحدها صدقة."}, {"q": "﴿نحلة﴾ عند قتادة:", "o": ["دين", "فريضة مسماة", "عطية", "هبة"], "a": 1, "w": "أي فريضة."}, {"q": "الأصح في الخطاب ﴿وآتوا النساء صدقاتهن﴾ أنه:", "o": ["للأولياء", "للأزواج", "لليتامى", "للحكام"], "a": 1, "w": "لأن الخطاب فيما قبل مع الناكحين."}, {"q": "قال الكلبي ومجاهد: الخطاب في الآية للأولياء لأن:", "o": ["الولي يأخذ مهر المرأة لنفسه", "الولي يزوجها", "الولي ينفق عليها", "الولي يشهد"], "a": 0, "w": "فأُمروا بدفعه لها."}, {"q": "﴿هنيئاً مريئاً﴾:", "o": ["كلاهما بمعنى الكثير", "هنيئاً: الحرام، ومريئاً: الحلال", "هنيئاً: القليل", "هنيئاً: الطيب المساغ، ومريئاً: المحمود العاقبة"], "a": 3, "w": "التام الهضم الذي لا يضر."}, {"q": "اختلفوا في المراد بـ﴿السفهاء﴾، ومن الأقوال:", "o": ["العلماء", "النساء (مجاهد والضحاك)", "الأغنياء", "الجيران"], "a": 1, "w": "وقيل الأولاد، وقيل النساء والصبيان."}, {"q": "قال سعيد بن جبير وعكرمة: السفهاء:", "o": ["الأعداء", "مال اليتيم لا تؤته إياه", "الأولاد", "النساء"], "a": 1, "w": "وأنفق عليه حتى يبلغ."}, {"q": "أضاف المال إلى الأولياء ﴿أموالكم﴾ لأنهم:", "o": ["ملاكها", "ورثتها", "قوّامها ومدبّروها", "شركاؤها"], "a": 2, "w": "فالمال في الحقيقة لهم."}, {"q": "السفيه الذي لا يؤتى ماله:", "o": ["المريض", "المبذّر أو المفسد في دينه", "الفقير", "الصغير فقط"], "a": 1, "w": "وهو من يستحق الحجر."}, {"q": "﴿قولاً معروفاً﴾ لمن لا تجب نفقته:", "o": ["قول حسن كـ: عافاك الله، بارك الله فيك", "الوعد بالمال", "السكوت", "التوبيخ"], "a": 0, "w": "أي إن لم يكن ممن تجب عليكم نفقته."}, {"q": "﴿وابتلوا اليتامى﴾ أي:", "o": ["اختبروهم", "أطعموهم", "أصيبوا", "أدّبوهم"], "a": 0, "w": "في عقولهم وأديانهم وحفظهم أموالهم."}, {"q": "علّق الله زوال الحجر عن الصغير بشيئين:", "o": ["البلوغ والزواج", "السن والإذن", "البلوغ والرشد", "الغنى والعلم"], "a": 2, "w": "فإذا بلغ وأُونس منه الرشد دُفع إليه ماله."}, {"q": "﴿آنستم﴾ معناها:", "o": ["علمتم", "سمعتم", "أبصرتم", "ظننتم"], "a": 2, "w": "﴿فإن آنستم منهم رشداً﴾."}, {"q": "﴿إسرافاً وبداراً﴾:", "o": ["إنفاقاً وادخاراً", "بخلاً وتأخيراً", "غشاً وكتماناً", "إسرافاً بغير حق ومبادرة أن يكبروا"], "a": 3, "w": "أي لا تبادروا كبرهم حذراً من تسليم المال."}, {"q": "﴿فليستعفف﴾ أي:", "o": ["يمتنع من مال اليتيم كله", "يأخذ قليلاً", "يستأجر", "يستقرض"], "a": 0, "w": "الغني لا يأخذ منه قليلاً ولا كثيراً."}, {"q": "الفقير الذي يحفظ مال اليتيم:", "o": ["لا يأخذ شيئاً", "يأخذ نصفه", "يستدين منه", "يأكل بالمعروف بقدر الحاجة بلا إسراف"], "a": 3, "w": "﴿فليأكل بالمعروف﴾."}, {"q": "الأمر ﴿فأشهدوا عليهم﴾:", "o": ["واجب", "منسوخ", "أمر إرشاد لا وجوب", "للحاكم فقط"], "a": 2, "w": "لتزول عنه التهمة وتنقطع الخصومة."}, {"q": "إن عاد اليتيم مبذّراً بعد الرشد:", "o": ["يُسجن", "يُنفى", "يبقى ماله له", "يُحجر عليه"], "a": 3, "w": "فيرجع الحجر عليه."}]}, {"t": "الآيات ٧–١٠: الميراث والقسمة والوصية", "items": [{"q": "سبب نزول ﴿للرجال نصيب﴾ في:", "o": ["الأشعث بن قيس", "مرثد بن زيد", "أوس بن ثابت الأنصاري", "أبو قيس"], "a": 2, "w": "توفي وترك امرأته أم كُجّة وثلاث بنات."}, {"q": "أخذ مال أوس:", "o": ["أبوه", "جاره", "ابنا عمه", "أخوه"], "a": 2, "w": "ولم يعطيا المرأة ولا بناته شيئاً."}, {"q": "كانوا في الجاهلية لا يورّثون:", "o": ["الأقارب", "الأغنياء", "الغرباء", "النساء والصغار"], "a": 3, "w": "فأثبت الله لهم نصيباً."}, {"q": "﴿نصيباً مفروضاً﴾:", "o": ["مكروهاً", "واجباً مقطوعاً به", "مؤقتاً", "مندوباً"], "a": 1, "w": "من المال القليل أو الكثير."}, {"q": "﴿أولو القربى﴾ في آية القسمة:", "o": ["الأقارب الذين لا يرثون", "الورثة", "الأولاد", "الجيران"], "a": 0, "w": "مع اليتامى والمساكين."}, {"q": "﴿فارزقوهم منه﴾ أي:", "o": ["أعيدوهم", "فارضخوا لهم (أعطوهم) قبل القسمة", "استدينوا لهم", "منعوهم"], "a": 1, "w": "واعتذروا إليهم بكلام طيب."}, {"q": "قال بنسخ آية القسمة:", "o": ["ابن عباس", "سعيد بن المسيب والضحاك", "الشعبي", "الزهري"], "a": 1, "w": "وقال آخرون: محكمة."}, {"q": "قال بإحكام آية القسمة:", "o": ["ابن عباس والشعبي والنخعي والزهري", "الضحاك", "سعيد بن المسيب", "عكرمة"], "a": 0, "w": "وقال مجاهد: واجبة بما طابت به أنفسهم."}, {"q": "أولى الأقوال في حكم آية القسمة:", "o": ["التحريم", "النسخ", "الندب والاستحباب", "الحتم والإيجاب"], "a": 2, "w": "لا على الحتم والإيجاب."}, {"q": "﴿ذرية ضعافاً﴾:", "o": ["أغنياء", "نساءً", "أقارب", "أولاداً صغاراً"], "a": 3, "w": "﴿خافوا عليهم﴾."}, {"q": "الخطاب في ﴿وليخش الذين﴾ لمن:", "o": ["القضاة", "يحضر المحتضر فيأمره بالتصدق بعامة ماله", "المسافرين", "الأوصياء فقط"], "a": 1, "w": "فيبقى ورثته فقراء."}, {"q": "لا يزيد المحتضر في وصيته على:", "o": ["الثلث", "الخمس", "النصف", "الربع"], "a": 0, "w": "وينظر لولده."}, {"q": "قال الكلبي: الخطاب في ﴿وليخش﴾ لـ:", "o": ["ولاة اليتامى", "الشهود", "النساء", "الأقارب"], "a": 0, "w": "فليحسنوا إليهم كما يحبون أن يُحسن إلى ذريتهم."}, {"q": "﴿قولاً سديداً﴾ أن يأمره:", "o": ["بالوقف", "بالسكوت", "بالتصدق بكل ماله", "بالتصدق بما دون الثلث ويخلّف الباقي لولده"], "a": 3, "w": "أي عدلاً وصواباً."}, {"q": "﴿إنما يأكلون في بطونهم ناراً﴾ أي:", "o": ["يعذبون في الدنيا", "يأكلون النار حقيقة فقط", "يُحرمون الجنة", "يؤول أمره وعاقبته إلى النار"], "a": 3, "w": "﴿وسيصلون سعيراً﴾."}, {"q": "آية ﴿إن الذين يأكلون أموال اليتامى﴾ نزلت في:", "o": ["مرثد بن زيد الغطفاني", "قيس بن أبي قيس", "أبي قيس", "أوس بن ثابت"], "a": 0, "w": "قاله مقاتل بن حيان: ولي مال ابن أخيه اليتيم فأكله."}, {"q": "﴿سعيراً﴾:", "o": ["ناراً شديدة الاشتعال", "ماءً حاراً", "قيداً", "ظلمة"], "a": 0, "w": "و﴿سيصلون﴾: يدخلون النار ويحترقون."}]}, {"t": "الآيات ١٣–١٦: الحدود والزنا", "items": [{"q": "﴿حدود الله﴾:", "o": ["العقوبات فقط", "الأوقات", "الفروض المحدودة المقدّرة المذكورة", "المساجد"], "a": 2, "w": "﴿تلك حدود الله﴾."}, {"q": "جزاء من أطاع الله ورسوله:", "o": ["جنات تجري من تحتها الأنهار خالداً فيها", "رزق الدنيا", "مغفرة فقط", "الشفاعة"], "a": 0, "w": "﴿وذلك الفوز العظيم﴾."}, {"q": "﴿يتعدّ حدوده﴾ أي:", "o": ["يتركها", "يتجاوزها", "يحفظها", "يجهلها"], "a": 1, "w": "فجزاؤه ناراً وعذاب مهين."}, {"q": "﴿مهين﴾ معناها:", "o": ["طويل", "شديد", "مؤلم", "مُذِلّ"], "a": 3, "w": "﴿وله عذاب مهين﴾."}, {"q": "﴿الفاحشة﴾ في آية ١٥:", "o": ["السرقة", "الربا", "الزنا", "القذف"], "a": 2, "w": "﴿واللاتي يأتين الفاحشة من نسائكم﴾."}, {"q": "الخطاب في ﴿فاستشهدوا عليهن﴾:", "o": ["للأزواج", "للنساء", "لليتامى", "للحكام"], "a": 3, "w": "اطلبوا أربعة شهود من المسلمين."}, {"q": "عدد الشهود على الزنا:", "o": ["خمسة", "اثنان", "أربعة", "ثلاثة"], "a": 2, "w": "وفيه بيان أن الزنا لا يثبت إلا بأربعة."}, {"q": "﴿أو يجعل الله لهن سبيلاً﴾ السبيل هو:", "o": ["الحدّ", "التوبة", "الفدية", "الزواج"], "a": 0, "w": "أي مخرجاً."}, {"q": "الحبس في البيوت كان:", "o": ["بعد الحدود", "في أول الإسلام قبل نزول الحدود", "للرجال", "في المدينة فقط"], "a": 1, "w": "ثم نُسخ."}, {"q": "نُسخ الحبس في حق البكر بـ:", "o": ["القتل", "الرجم", "الغرامة", "الجلد والتغريب"], "a": 3, "w": "وفي حق الثيب بالجلد والرجم."}, {"q": "نُسخ الحبس في حق الثيب بـ:", "o": ["النفي فقط", "الجلد والرجم", "الغرامة", "الحبس"], "a": 1, "w": "والرجم في السنة."}, {"q": "﴿واللذان يأتيانها﴾ المراد:", "o": ["الأخوان", "الزوجان", "الرجل والمرأة", "الرجلان"], "a": 2, "w": "فآذوهما."}, {"q": "الإيذاء عند عطاء وقتادة:", "o": ["بالجلد", "بالنفي", "بالتعيير باللسان", "بالسجن"], "a": 2, "w": "وقال ابن عباس: باللسان واليد: التعيير وضرب النعال."}, {"q": "من أقوال الجمع بين الحبس والإيذاء:", "o": ["الأولى في الرجال", "الأولى في النساء وهذه في الرجال (مجاهد)", "كلتاهما في الرجال", "كلتاهما في النساء"], "a": 1, "w": "وقيل: الأولى في الثيب وهذه في البكر."}, {"q": "﴿فإن تابا وأصلحا فأعرضوا عنهما﴾ أي:", "o": ["اطردوهما", "اجلدوهما", "احبسوهما", "لا تؤذوهما"], "a": 3, "w": "﴿إن الله كان توّاباً رحيماً﴾."}, {"q": "الجلد في القرآن في سورة:", "o": ["الأحزاب", "النساء", "النور", "المائدة"], "a": 2, "w": "﴿فاجلدوا كل واحد منهما مائة جلدة﴾ [النور: ٢]، والرجم في السنة."}]}, {"t": "الآيتان ١٧–١٨: التوبة", "items": [{"q": "﴿إنما التوبة على الله﴾، «على» بمعنى:", "o": ["«عند»، وقيل: من الله", "«فوق»", "«إلى»", "«مع»"], "a": 0, "w": "أي التوبة التي يقبلها الله."}, {"q": "﴿بجهالة﴾ عند قتادة:", "o": ["الجهل بالحكم فقط", "الإكراه", "كل معصية فهي جهالة عمداً كانت أو لا", "النسيان"], "a": 2, "w": "أجمع على ذلك أصحاب رسول الله ﷺ."}, {"q": "معنى الجهالة عند مجاهد:", "o": ["الخطأ", "النسيان", "الإكراه", "العمد"], "a": 3, "w": "وقال الكلبي: جهل عقوبته لا كونه ذنباً."}, {"q": "من معاني الجهالة أيضاً:", "o": ["قلة العلم بالفقه", "إيثار اللذة الفانية على الباقية", "الشك", "الجهل بالقراءة"], "a": 1, "w": "وهو قول مروي."}, {"q": "﴿من قريب﴾ أي:", "o": ["بعد سنة", "قبل أن يحيط السوء بحسناته فيحبطها", "في رمضان", "بعد الحج"], "a": 1, "w": "وفيه أقوال."}, {"q": "﴿من قريب﴾ عند السدي والكلبي:", "o": ["أن يتوب في صحته قبل مرض موته", "عند معاينة الملك", "بعد الموت", "في الحج"], "a": 0, "w": "وقال عكرمة: قبل الموت."}, {"q": "﴿من قريب﴾ عند الضحاك:", "o": ["قبل المرض", "قبل البلوغ", "قبل الشيب", "قبل معاينة ملك الموت"], "a": 3, "w": "فمن تاب قريباً قبل الله توبته."}, {"q": "﴿حضر الموت﴾ أي:", "o": ["وقع في النزع", "مرض", "كبر", "ضعف"], "a": 0, "w": "وهي حالة السَّوق حين تُساق روحه."}, {"q": "﴿قال إني تبت الآن﴾ لا تُقبل منه التوبة لأنها:", "o": ["بغير شهود", "قليلة", "في حالة السَّوق", "في مرض"], "a": 2, "w": "لا يُقبل من كافر إيمان ولا من عاصٍ توبة في هذه الحال."}, {"q": "استشهد البغوي على عدم قبول الإيمان عند البأس بسورة:", "o": ["هود", "الأنفال", "غافر ﴿فلم يك ينفعهم إيمانهم لما رأوا بأسنا﴾", "الكهف"], "a": 2, "w": "[غافر: ٨٥]."}, {"q": "من الأمثلة على ذلك:", "o": ["هامان", "فرعون حين أدركه الغرق", "قارون", "النمرود"], "a": 1, "w": "فلم ينفعه إيمانه."}, {"q": "﴿أعتدنا﴾ معناها:", "o": ["وعدنا", "ذكّرنا", "هيّأنا وأعددنا", "منعنا"], "a": 2, "w": "﴿عذاباً أليماً﴾."}, {"q": "﴿أليماً﴾:", "o": ["مهيناً", "طويلاً", "دائماً", "مؤلماً"], "a": 3, "w": "للذين يموتون وهم كفار."}]}, {"t": "الآيات ١٩–٢٢: معاشرة النساء", "items": [{"q": "﴿أن ترثوا النساء كرهاً﴾:", "o": ["تأخذوهن كما يُورَث المال بغير رضاهن", "تطلقوهن", "تتزوجوهن", "ترثوا مالهن"], "a": 0, "w": "كان ذلك في الجاهلية."}, {"q": "كيف كانوا يرثون المرأة؟", "o": ["بالقرعة", "بالكتابة", "يلقي ابن زوجها أو قريبه عليها ثوبه فيصير أحق بها", "بالمهر"], "a": 2, "w": "فإن ذهبت إلى أهلها قبل ذلك فهي أحق بنفسها."}, {"q": "من حيل الوارث على المرأة:", "o": ["أن يعطيها مالاً", "أن يتركها", "أن يوصي لها", "أن يمنعها الزواج ويضارّها لتفتدي منه"], "a": 3, "w": "أو تموت فيرثها."}, {"q": "﴿ولا تعضلوهن﴾ الصحيح أنه خطاب:", "o": ["للحكام", "للأزواج", "للأقارب", "لأولياء الميت"], "a": 1, "w": "وقيل: لأولياء الميت."}, {"q": "﴿لا تعضلوهن﴾ أي:", "o": ["لا تطلقوهن", "لا تزوجوهن", "لا تمنعوهن من الأزواج لتضجر فتفتدي", "لا تضربوهن"], "a": 2, "w": "قال ابن عباس: في الرجل يكره زوجته فيضارّها لتفتدي."}, {"q": "﴿فاحشة مبيّنة﴾ عند ابن مسعود وقتادة:", "o": ["السرقة", "النشوز", "السب", "الزنا"], "a": 1, "w": "وقال الحسن: الزنا."}, {"q": "﴿عاشروهن بالمعروف﴾:", "o": ["الإجمال في القول والمبيت والنفقة", "الهجر", "الإنفاق فقط", "الصبر"], "a": 0, "w": "وقيل: أن يتصنّع لها كما تتصنّع له."}, {"q": "﴿ويجعل الله فيه خيراً كثيراً﴾ قيل هو:", "o": ["جاه", "علم", "ولد صالح أو أن يعطفه الله عليها", "مال"], "a": 2, "w": "فعسى أن تكرهوا شيئاً."}, {"q": "﴿قنطاراً﴾:", "o": ["المال الكثير صداقاً", "القليل", "الذهب فقط", "الخيل"], "a": 0, "w": "﴿فلا تأخذوا منه شيئاً﴾."}, {"q": "المراد بـ﴿زوج﴾ في آية ٢٠:", "o": ["الأم", "الزوجة التي لم يكن منها نشوز ولا فاحشة", "الزوج", "الزوجة الناشز"], "a": 1, "w": "فإذا أردتم طلاقها فلا تأخذوا من مهرها شيئاً."}, {"q": "﴿أتأخذونه بهتاناً﴾ الاستفهام بمعنى:", "o": ["التمني", "الاستخبار", "الطلب", "التوبيخ"], "a": 3, "w": "أي ظلماً وإثماً واضحاً."}, {"q": "﴿أفضى بعضكم إلى بعض﴾ المراد:", "o": ["الجلوس", "الضيافة", "الزيارة", "المجامعة"], "a": 3, "w": "والله حيي يكني."}, {"q": "﴿ميثاقاً غليظاً﴾ عند الحسن وابن سيرين:", "o": ["الشهادة", "قول الولي عند العقد: زوّجتكها على ما أخذ الله للنساء على الرجال", "المهر", "اليمين"], "a": 1, "w": "إمساك بمعروف أو تسريح بإحسان."}, {"q": "﴿ولا تنكحوا ما نكح آباؤكم﴾ سبب نزولها:", "o": ["زيد بن حارثة", "مرثد بن زيد", "أوس بن ثابت", "أبو قيس وابنه قيس"], "a": 3, "w": "خطب قيس امرأة أبيه فقالت: آتي رسول الله ﷺ أستأمره."}, {"q": "﴿إلا ما قد سلف﴾ أي:", "o": ["ما بعد الإسلام", "ما كان بمهر", "ما كان بإذن", "ما مضى في الجاهلية فهو معفو عنه"], "a": 3, "w": "وهو معفو عنه."}, {"q": "﴿فاحشة ومقتاً﴾:", "o": ["ذنب صغير", "كراهة", "غاية القبح وأشد البغض", "قبح يسير"], "a": 2, "w": "﴿وساء سبيلاً﴾: بئس ذلك طريقاً."}, {"q": "كانت العرب تسمي ولد الرجل من امرأة أبيه:", "o": ["اللقيط", "الدعي", "الهجين", "المقيت"], "a": 3, "w": "ومنهم الأشعث بن قيس."}]}, {"t": "الآية ٢٣: المحرمات", "items": [{"q": "جملة المحرمات في كتاب الله:", "o": ["عشرة", "أربعة عشر", "ستة عشر", "اثنا عشر"], "a": 1, "w": "سبع بالنسب وسبع بالسبب."}, {"q": "المحرمات بالنسب:", "o": ["خمس", "سبع", "عشر", "أربع"], "a": 1, "w": "الأمهات والبنات والأخوات والعمات والخالات وبنات الأخ وبنات الأخت."}, {"q": "المحرمات بالسبب:", "o": ["اثنتان بالرضاع، وأربع بالصهرية، والسابعة المحصنات", "اثنتان بالصهرية", "ثلاث بالرضاع", "أربع بالرضاع"], "a": 0, "w": "والمحصنات ذوات الأزواج."}, {"q": "المحرمات بالرضاع:", "o": ["الأمهات المرضعات والأخوات من الرضاعة", "البنات", "الأخوات فقط", "الأمهات فقط"], "a": 0, "w": "ويحرم من الرضاعة ما يحرم من النسب."}, {"q": "﴿أمهاتكم﴾ يدخل فيهن:", "o": ["الأم والأخت", "الجدات وإن علون من قبل الأم والأب", "الأم والخالة", "الأم فقط"], "a": 1, "w": "وكذلك البنات يدخل فيهن بنات الأولاد وإن سفلن."}, {"q": "﴿عماتكم﴾ يدخل فيهن:", "o": ["أخوات الأم", "أخوات الأب فقط", "جميع أخوات آبائك وأجدادك وإن علوا", "بنات العم"], "a": 2, "w": "﴿وخالاتكم﴾: أخوات أمهاتك وجداتك."}, {"q": "ضابط المحرمات بالنسب أنه يحرم على الرجل:", "o": ["فصوله فقط", "أصوله وفصوله وأول فصل من كل أصل بعده", "أصوله فقط", "أقاربه كلهم"], "a": 1, "w": "كالعمات والخالات."}, {"q": "﴿أمهات نسائكم﴾ تحرمن:", "o": ["بالطلاق", "بنفس العقد", "بالموت", "بالدخول فقط"], "a": 1, "w": "من الرضاعة والنسب."}, {"q": "﴿الربائب﴾ جمع ربيبة وهي:", "o": ["بنت المرأة (الزوجة)", "عمة الزوجة", "أم الزوجة", "أخت الزوجة"], "a": 0, "w": "سُمّيت بذلك لتربيته إياها."}, {"q": "تحرم الربيبة بشرط:", "o": ["موت الأم", "العقد على أمها فقط", "طلاق الأم", "الدخول بأمها"], "a": 3, "w": "فإن لم يدخل بها فلا جناح."}, {"q": "إن فارق المرأة قبل الدخول:", "o": ["حرمت عليه أمها", "جاز له نكاح بنتها", "يلزمه كفارة", "حرمت عليه بنتها"], "a": 1, "w": "﴿فلا جناح عليكم﴾، أما أمها فلا تحرم إلا بالعقد."}, {"q": "﴿حلائل أبنائكم﴾:", "o": ["أمهاتهم", "بناتهم", "زوجاتهم", "أخواتهم"], "a": 2, "w": "وحليلة: لأن كل زوج يحل لصاحبه، وقيل: يحل إزار صاحبه."}, {"q": "﴿من أصلابكم﴾ ليخرج:", "o": ["الابن الرضاعي", "المتبنَّى", "الأخ", "ابن الأخ"], "a": 1, "w": "فحليلة المتبنَّى لا تحرم على من تبنّاه."}, {"q": "استدل على ذلك بزواج النبي ﷺ من:", "o": ["امرأة أوس", "امرأة قيس", "امرأة زيد بن حارثة", "امرأة أبي قيس"], "a": 2, "w": "وكان زيد قد تبنّاه."}, {"q": "حليلة الأب والجد وإن علا:", "o": ["تحرم على الولد وولد الولد بنفس العقد", "تحرم بالدخول فقط", "تحل", "مكروهة"], "a": 0, "w": "﴿ولا تنكحوا ما نكح آباؤكم﴾."}, {"q": "كل امرأة تحرم بعقد النكاح تحرم أيضاً بـ:", "o": ["الوطء في ملك اليمين وبشبهة النكاح", "النظر", "اللمس بشهوة", "الخطبة"], "a": 0, "w": "فتحرم على الواطئ أم الموطوءة وابنتها."}, {"q": "﴿وأن تجمعوا بين الأختين﴾ يشمل:", "o": ["الأخت من الأب فقط", "النسب فقط", "الرضاع فقط", "الأخوة بالنسب أو بالرضاع"], "a": 3, "w": "وكذلك في ملك اليمين."}, {"q": "إذا نكح امرأة ثم طلقها طلاقاً بائناً:", "o": ["لا يجوز أبداً", "كره نكاح أختها", "حرمت أختها", "جاز له نكاح أختها"], "a": 3, "w": "وإذا وطئ إحدى الأختين بملك اليمين لم تحل له الأخرى حتى يحرّم الأولى على نفسه."}, {"q": "لا يجوز الجمع أيضاً بين المرأة و:", "o": ["أختها فقط", "عمتها وخالتها", "بنت أخيها فقط", "جدتها"], "a": 1, "w": "وهذا مما فُسّر به الحديث."}, {"q": "ختمت الآية بقوله:", "o": ["﴿إن الله كان غفوراً رحيماً﴾", "﴿إن الله كان توّاباً رحيماً﴾", "﴿إن الله كان عليماً حكيماً﴾", "﴿إن الله كان رقيباً﴾"], "a": 0, "w": "بعد ﴿إلا ما قد سلف﴾."}]}];
+  var KEY = [[0, 5, 7, 8], [2, 3, 5, 9], [0, 2, 4, 11, 13, 15], [0, 3, 8, 11, 14], [4, 6, 9, 13], [0, 1, 5, 8, 9], [0, 1, 3, 5, 8, 12, 13], [0, 1, 2, 6, 9, 13, 16, 18]];
+  var LET = ["أ","ب","ج","د"];
+  function AR(n){ try{ return Number(n).toLocaleString("ar-EG"); }catch(e){ return String(n); } }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function fmt(s){ return esc(s).replace(/\*([^*]+)\*/g,'<b class="e">$1</b>'); }
+  function $(id){ return document.getElementById(id); }
+
+  var secs = [], cur = -1, total = 0;
+
+  D.forEach(function(sec, si){
+    var box = document.createElement("div"); box.hidden = true;
+    var recs = [];
+    sec.items.forEach(function(it, qi){
+      total++;
+      var card = document.createElement("div"); card.className = "q c" + (si % 6);
+      var num = document.createElement("div"); num.className = "q-num"; num.textContent = "السؤال " + AR(qi + 1) + " من " + AR(sec.items.length);
+      var qt = document.createElement("p"); qt.className = "q-text"; qt.textContent = it.q;
+      var opts = document.createElement("div"); opts.className = "opts" + (it.tf ? " tf" : "");
+      var rec = {q: it, card: card, opts: [], ans: null, first: null, why: null};
+      it.o.forEach(function(o, oi){
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt";
+        if(!it.tf){ var l = document.createElement("span"); l.className = "letter"; l.textContent = LET[oi]; b.appendChild(l); }
+        var t = document.createElement("span"); t.className = "txt"; t.textContent = o; b.appendChild(t);
+        b.addEventListener("click", function(){ choose(si, rec, oi); });
+        opts.appendChild(b); rec.opts.push(b);
+      });
+      card.appendChild(num); card.appendChild(qt); card.appendChild(opts);
+      box.appendChild(card); recs.push(rec);
+    });
+    $("cards").appendChild(box);
+    secs.push({t: sec.t, box: box, recs: recs});
+
+    var tile = document.createElement("button"); tile.type = "button"; tile.className = "tile c" + (si % 6); tile.id = "tile" + si;
+    tile.innerHTML = '<b><span>' + esc(sec.t) + '</span><span id="tp' + si + '"></span></b><small>' + AR(sec.items.length) + ' سؤالاً</small><div class="mini"><i id="tb' + si + '"></i></div>';
+    tile.addEventListener("click", function(){ openSec(si); });
+    $("grid").appendChild(tile);
+  });
+  $("total").textContent = AR(total) + " سؤالاً في " + AR(D.length) + " قسماً";
+
+  function paint(rec){
+    var right = rec.ans === rec.q.a;
+    rec.card.classList.add("locked");
+    rec.opts.forEach(function(b, i){
+      b.classList.remove("ok","no");
+      if(i === rec.q.a) b.classList.add("ok");
+      if(i === rec.ans && !right) b.classList.add("no");
+    });
+    if(!rec.why){
+      var w = document.createElement("div"); w.className = "why";
+      var v = document.createElement("span"); v.className = "verdict " + (right ? "ok" : "no");
+      v.textContent = right ? "إجابة صحيحة ✓" : "إجابة خاطئة، والصواب: " + rec.q.o[rec.q.a];
+      var p = document.createElement("div"); p.innerHTML = fmt(rec.q.w);
+      w.appendChild(v); w.appendChild(p); rec.card.appendChild(w); rec.why = w;
+    }
+  }
+  function unpaint(rec){
+    rec.ans = null; rec.card.classList.remove("locked");
+    rec.opts.forEach(function(b){ b.classList.remove("ok","no"); });
+    if(rec.why){ rec.why.remove(); rec.why = null; }
+  }
+  function counts(si){
+    var ok = 0, no = 0;
+    secs[si].recs.forEach(function(r){ if(r.ans === null) return; if(r.ans === r.q.a) ok++; else no++; });
+    return {ok: ok, no: no, left: secs[si].recs.length - ok - no, n: secs[si].recs.length};
+  }
+  function choose(si, rec, oi){
+    if(rec.ans !== null) return;
+    rec.ans = oi;
+    if(rec.first === null) rec.first = (oi === rec.q.a);
+    paint(rec); update(si);
+    var c = counts(si);
+    var pending = secs[si].recs.some(function(r){ return !r.card.hidden && r.ans === null; });
+    if(!pending){
+      showResult(si, c);
+      setTimeout(function(){ $("result").scrollIntoView({behavior: "smooth", block: "center"}); }, 350);
+    }
+  }
+  function showResult(si, c){
+    var s = secs[si], firstOk = s.recs.filter(function(r){ return r.first === true; }).length;
+    var res = $("result"); res.hidden = false;
+    res.className = "result c" + (si % 6);
+    if(c.no === 0){
+      $("rTitle").textContent = "أحسنت، أتقنت هذا القسم ✓";
+      $("rText").textContent = "أجبت صحيحاً من أول مرة عن " + AR(firstOk) + " من " + AR(c.n) + " سؤالاً، وأتقنت الباقي بعد الإعادة.";
+    } else {
+      $("rTitle").textContent = "انتهى القسم";
+      $("rText").textContent = "الصحيح الآن " + AR(c.ok) + " من " + AR(c.n) + ". أخطأت في " + AR(c.no) + (c.no > 10 ? " سؤالاً" : c.no === 1 ? " سؤال" : " أسئلة") + "، أعدها الآن لتثبت.";
+    }
+    $("retryWrong").hidden = (c.no === 0);
+    $("nextSec").hidden = (si >= secs.length - 1);
+  }
+  function update(si){
+    var c = counts(si);
+    $("cOk").textContent = AR(c.ok); $("cNo").textContent = AR(c.no); $("cLeft").textContent = AR(c.left);
+    $("tOk").style.width = (c.ok / c.n * 100) + "%"; $("tNo").style.width = (c.no / c.n * 100) + "%";
+    refreshTile(si);
+  }
+  function refreshTile(si){
+    var c = counts(si);
+    $("tp" + si).textContent = c.ok === c.n ? "✓" : (c.ok || c.no ? AR(c.ok) + " / " + AR(c.n) : "");
+    $("tb" + si).style.width = (c.ok / c.n * 100) + "%";
+  }
+  function openSec(si){
+    cur = si;
+    secs.forEach(function(s, i){ s.box.hidden = (i !== si); });
+    $("home").hidden = true; $("secView").hidden = false;
+    $("bar").className = "bar c" + (si % 6);
+    $("secTitle").textContent = secs[si].t;
+    $("result").hidden = true;
+    update(si);
+    var c = counts(si);
+    if(c.left === 0 && c.n > 0) showResult(si, c);
+    window.scrollTo(0, 0);
+  }
+  function goHome(){
+    $("secView").hidden = true; $("home").hidden = false; cur = -1;
+    window.scrollTo(0, 0);
+  }
+  $("back").addEventListener("click", goHome);
+  $("nextSec").addEventListener("click", function(){ if(cur < secs.length - 1) openSec(cur + 1); });
+  $("retryWrong").addEventListener("click", function(){
+    var first = null;
+    secs[cur].recs.forEach(function(r){
+      if(r.ans === r.q.a){ r.card.hidden = true; }
+      else { unpaint(r); r.card.hidden = false; if(!first) first = r; }
+    });
+    $("result").hidden = true; update(cur);
+    if(first) first.card.scrollIntoView({behavior: "auto", block: "start"});
+  });
+  $("restart").addEventListener("click", function(){
+    secs[cur].recs.forEach(function(r){ unpaint(r); r.first = null; r.card.hidden = false; });
+    $("result").hidden = true; update(cur); window.scrollTo(0, 0);
+  });
+
+  /* الملخصات */
+  function mk(all){var h="";D.forEach(function(sec,si){var ks=all?sec.items.map(function(_,i){return i}):(KEY[si]||[]);if(!ks.length)return;h+='<div class="sg c'+(si%6)+'"><h3>'+esc(sec.t)+'</h3>';ks.forEach(function(k){var it=sec.items[k];if(!it)return;h+='<div class="sq"><div class="sqq">'+esc(it.q)+'</div><div class="sqa">'+esc(it.o[it.a])+'</div></div>'});h+='</div>'});return h}
+  function openSum(all){$("sumTitle").textContent=all?"ملخص جميع الأسئلة":"ملخص أهم الأسئلة";$("sumBody").innerHTML=mk(all);$("sheet").hidden=false;$("sheet").scrollTop=0}
+  $("sumBtn").addEventListener("click",function(){openSum(false)});
+  $("allBtn").addEventListener("click",function(){openSum(true)});
+  $("closeSum").addEventListener("click",function(){$("sheet").hidden=true});
+
+  D.forEach(function(s, i){ refreshTile(i); });
+})();
+</script>
+<!--vc-->
+<script>
+(function(){
+try{
+var NS="void997-mysite-q7k2x9",API="https://abacus.jasoncameron.dev/";
+var pg=(location.pathname.split("/").pop()||"index").replace(/\.html?$/i,"").replace(/[^A-Za-z0-9_-]/g,"_").slice(0,60)||"index";
+var ls={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function hit(k){return fetch(API+"hit/"+NS+"/"+k,{mode:"cors"}).catch(function(){})}
+function get(k){return fetch(API+"get/"+NS+"/"+k,{mode:"cors"}).then(function(r){return r.json()}).then(function(j){return j&&j.value!=null?j.value:0}).catch(function(){return "—"})}
+if(!ls.g("vc_owner")){
+  hit("v_all");hit("v_"+pg);
+  if(!ls.g("vc_d_all")){ls.s("vc_d_all","1");hit("d_all")}
+  if(!ls.g("vc_d_"+pg)){ls.s("vc_d_"+pg,"1");hit("d_"+pg)}
+}
+var dot=document.createElement("div");
+dot.setAttribute("aria-hidden","true");
+dot.style.cssText="position:fixed;left:0;bottom:0;width:30px;height:30px;z-index:2147483000;opacity:.04;background:currentColor;border-radius:0 10px 0 0;cursor:default;-webkit-tap-highlight-color:transparent";
+var n=0,t=0;
+function mount(){if(document.body)document.body.appendChild(dot)}
+if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount);
+dot.addEventListener("click",function(){
+  var now=Date.now();n=(now-t<1500)?n+1:1;t=now;
+  if(n>=3){n=0;ls.s("vc_owner","1");panel()}
+});
+function panel(){
+  var old=document.getElementById("vc-p");if(old){old.remove();return}
+  var p=document.createElement("div");p.id="vc-p";p.dir="rtl";
+  p.style.cssText="position:fixed;left:10px;bottom:44px;z-index:2147483001;background:#111;color:#fff;border-radius:12px;padding:12px 16px;font:15px/1.9 system-ui,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4);min-width:210px";
+  p.textContent="…";document.body.appendChild(p);
+  Promise.all([get("v_"+pg),get("d_"+pg),get("v_all"),get("d_all")]).then(function(r){
+    p.innerHTML="<b>هذه الصفحة</b><br>الزيارات: "+r[0]+"<br>الأجهزة: "+r[1]+"<hr style='border:0;border-top:1px solid #444;margin:6px 0'><b>كل الموقع</b><br>الزيارات: "+r[2]+"<br>الأجهزة: "+r[3];
+  });
+  p.addEventListener("click",function(){p.remove()});
+}
+}catch(e){}
+})();
+</script>
+<!--/vc-->
+</body>
+</html>
