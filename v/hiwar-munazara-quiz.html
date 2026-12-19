@@ -327,34 +327,54 @@ var pg=(location.pathname.split("/").pop()||"index").replace(/\.html?$/i,"").rep
 var ls={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function hit(k){return fetch(API+"hit/"+NS+"/"+k,{mode:"cors"}).catch(function(){})}
 function get(k){return fetch(API+"get/"+NS+"/"+k,{mode:"cors"}).then(function(r){return r.json()}).then(function(j){return j&&j.value!=null?j.value:0}).catch(function(){return "—"})}
-if(!ls.g("vc_owner")){
+function minute(){return Math.floor(Date.now()/60000)}
+var bot=navigator.webdriver||/bot|crawl|spider|preview|headless|lighthouse|facebookexternalhit|slurp/i.test(navigator.userAgent||"");
+if(!ls.g("vc_owner")&&!bot){
   hit("v_all");hit("v_"+pg);
   if(!ls.g("vc_d_all")){ls.s("vc_d_all","1");hit("d_all")}
   if(!ls.g("vc_d_"+pg)){ls.s("vc_d_"+pg,"1");hit("d_"+pg)}
+  function beat(){
+    if(ls.g("vc_owner")||document.hidden)return;
+    var m=minute();if(+ls.g("vc_lb")===m)return;ls.s("vc_lb",String(m));
+    hit("o_all_"+m);hit("o_"+pg+"_"+m);
+  }
+  beat();setInterval(beat,20000);
+  document.addEventListener("visibilitychange",beat);
 }
 var dot=document.createElement("div");
 dot.setAttribute("aria-hidden","true");
-dot.style.cssText="position:fixed;left:0;bottom:0;width:30px;height:30px;z-index:2147483000;opacity:.04;background:currentColor;border-radius:0 10px 0 0;cursor:default;-webkit-tap-highlight-color:transparent";
-var n=0,t=0;
+dot.style.cssText="position:fixed;left:0;bottom:0;width:44px;height:44px;z-index:2147483000;opacity:0;background:transparent;cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none";
+var n=0,t=0,timer=null;
 function mount(){if(document.body)document.body.appendChild(dot)}
 if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount);
 dot.addEventListener("click",function(){
-  var now=Date.now();n=(now-t<1500)?n+1:1;t=now;
-  if(n>=3){n=0;ls.s("vc_owner","1");panel()}
+  var now=Date.now();n=(now-t<2000)?n+1:1;t=now;
+  if(n>=5){n=0;ls.s("vc_owner","1");panel()}
 });
+function online(key){var m=minute();return Promise.all([get(key+"_"+m),get(key+"_"+(m-1))]).then(function(r){return (r[0]==="—"&&r[1]==="—")?"—":Math.max(+r[0]||0,+r[1]||0)})}
+function close(p){clearInterval(timer);timer=null;p.remove()}
+function row(l,v){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-top:1px solid rgba(125,200,210,.18)"><span style="color:#EAF6F3">'+l+'</span><b style="color:#4FD1B5;font-size:19px;font-variant-numeric:tabular-nums">'+v+'</b></div>'}
+function sec(title,r){return '<div style="margin-top:10px;color:#F2C14E;font-weight:700;font-size:15px">'+title+'</div>'+row("الأجهزة",r[1])+row("المشاهدات",r[0])+row("المتصلون الآن",r[2])}
 function panel(){
-  var old=document.getElementById("vc-p");if(old){old.remove();return}
+  var old=document.getElementById("vc-p");if(old){close(old);return}
   var p=document.createElement("div");p.id="vc-p";p.dir="rtl";
-  p.style.cssText="position:fixed;left:10px;bottom:44px;z-index:2147483001;background:#111;color:#fff;border-radius:12px;padding:12px 16px;font:15px/1.9 system-ui,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4);min-width:210px";
-  p.textContent="…";document.body.appendChild(p);
-  Promise.all([get("v_"+pg),get("d_"+pg),get("v_all"),get("d_all")]).then(function(r){
-    p.innerHTML="<b>هذه الصفحة</b><br>الزيارات: "+r[0]+"<br>الأجهزة: "+r[1]+"<hr style='border:0;border-top:1px solid #444;margin:6px 0'><b>كل الموقع</b><br>الزيارات: "+r[2]+"<br>الأجهزة: "+r[3];
-  });
-  p.addEventListener("click",function(){p.remove()});
+  p.style.cssText="position:fixed;left:12px;bottom:16px;width:min(310px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;z-index:2147483001;background:rgba(9,24,36,.96);color:#EAF6F3;border:1px solid rgba(125,200,210,.30);border-radius:18px;padding:14px 16px 12px;font:16px/1.6 inherit;font-family:inherit;box-shadow:0 14px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)";
+  p.innerHTML='<div style="color:#8aa">…</div>';document.body.appendChild(p);
+  function refresh(){
+    Promise.all([get("v_"+pg),get("d_"+pg),online("o_"+pg),get("v_all"),get("d_all"),online("o_all")]).then(function(r){
+      if(!document.getElementById("vc-p"))return;
+      p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#F2C14E;font-size:19px">الإحصائيات</b><span id="vc-x" style="cursor:pointer;font-size:24px;line-height:1;padding:2px 8px;color:#A6C4C9">×</span></div>'
+        +sec("هذه الصفحة",[r[0],r[1],r[2]])+sec("كل الموقع",[r[3],r[4],r[5]])
+        +'<div style="margin-top:10px;font-size:12.5px;color:#6F9199">تتحدث كل ٥ ثوانٍ · لا تُحسب زياراتك أنت</div>';
+      var x=document.getElementById("vc-x");if(x)x.onclick=function(){close(p)};
+    });
+  }
+  refresh();timer=setInterval(refresh,5000);
 }
 }catch(e){}
 })();
 </script>
 <!--/vc-->
+
 </body>
 </html>
